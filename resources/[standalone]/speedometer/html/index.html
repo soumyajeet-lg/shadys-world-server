@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Speedometer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cluster" class="hidden">
+    <div class="dial">
+        <svg id="gauge" viewBox="0 0 300 300">
+            <defs>
+                <linearGradient id="speedGrad" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="var(--accent)"/>
+                </linearGradient>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="3" result="b"/>
+                    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+            </defs>
+            <circle class="face" cx="150" cy="150" r="142"/>
+            <!-- speed track + fill -->
+            <path id="speed-track" class="track" d=""/>
+            <path id="speed-fill" class="fill" d="" filter="url(#glow)"/>
+            <!-- rpm track + fill (inner) -->
+            <path id="rpm-track" class="rpm-track" d=""/>
+            <path id="rpm-red" class="rpm-red" d=""/>
+            <path id="rpm-fill" class="rpm-fill" d=""/>
+            <g id="ticks"></g>
+            <g id="needle-g">
+                <polygon id="needle" points="147.2,80 150,27 152.8,80" />
+            </g>
+        </svg>
+
+        <div class="center">
+            <div id="speed" class="speed">0</div>
+            <div id="unit" class="unit">KM/H</div>
+            <div class="gear-row">
+                <svg id="sig-left" class="sig" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7v-4h11V9H10z"/></svg>
+                <span id="gear" class="gear">P</span>
+                <svg id="sig-right" class="sig" viewBox="0 0 24 24"><path d="M14 5l7 7-7 7v-4H3V9h11z"/></svg>
+            </div>
+            <div class="rpm-label"><span id="rpm">0.0</span> x1000 rpm</div>
+        </div>
+    </div>
+
+    <div class="bottom">
+        <div id="fuel-box" class="fuel">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M4 3h9v18H4zM6 5v5h5V5zM15 8l3-3 1.5 1.5L17 9v8.5a1.5 1.5 0 0 0 3 0V11h1.5v6.5a3 3 0 0 1-6 0V8z"/></svg>
+            <div class="bar"><div id="fuel-fill" class="bar-fill"></div></div>
+            <span id="fuel-pct" class="pct">100%</span>
+        </div>
+        <div class="lamps">
+            <svg id="l-engine" class="lamp" viewBox="0 0 24 24"><path d="M5 9h2V7h4V5H8V3h8v2h-3v2h3l2 2h2v3h1V9h2v8h-2v-3h-1v3h-2l-2 2H8l-1-2H5v-2H3v-4h2z"/></svg>
+            <svg id="l-check" class="lamp" viewBox="0 0 24 24"><path d="M12 2 1 21h22zm-1 7h2v6h-2zm0 8h2v2h-2z"/></svg>
+            <svg id="l-belt" class="lamp" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.2"/><path d="M8 8h8l1 7h-2l-1 7h-4l-1-7H7zM9.5 9 15 16l-1 1-5.5-7z"/></svg>
+            <svg id="l-lights" class="lamp" viewBox="0 0 24 24"><path d="M13 5c4 0 7 3 7 7s-3 7-7 7c-1 0-2-.5-2-1.5v-11C11 5.5 12 5 13 5zM2 7h7v2H2zm0 4h7v2H2zm0 4h7v2H2z"/></svg>
+            <svg id="l-brake" class="lamp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="none" stroke-width="2"/><path d="M11 8h2v5h-2zm0 6h2v2h-2z"/><path d="M4.5 6a9.5 9.5 0 0 0 0 12M19.5 6a9.5 9.5 0 0 1 0 12" fill="none" stroke-width="2"/></svg>
+        </div>
+        <div class="trip">TRIP <span id="trip">0.0</span> <span id="trip-unit">km</span></div>
+    </div>
+
+    <div id="hint" class="hint">ENGINE OFF · PRESS <b>CTRL</b> TO START</div>
+    <div id="empty" class="hint empty">OUT OF FUEL</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

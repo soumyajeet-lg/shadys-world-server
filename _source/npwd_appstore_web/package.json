@@ -1,0 +1,17 @@
+{
+  "name": "npwd_appstore_web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "17.0.2",
+    "react-dom": "17.0.2"
+  },
+  "devDependencies": {
+    "@originjs/vite-plugin-federation": "1.3.5",
+    "vite": "4.5.3"
+  }
+}

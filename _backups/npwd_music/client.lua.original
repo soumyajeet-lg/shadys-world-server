@@ -1,0 +1,38 @@
+-- Bridges the NPWD Music app (web/dist) to the server.
+-- The app calls fetch('https://npwd_music/<name>') -> these NUI callbacks.
+-- Audio plays inside NPWD's page, so it keeps playing with the phone closed, on foot or in a car.
+
+local function relay(name)
+    RegisterNUICallback(name, function(data, cb)
+        cb(lib.callback.await('npwd_music:server:' .. name, false, data) or { ok = false, error = 'No response from server.' })
+    end)
+end
+
+for _, name in ipairs({
+    'getLibrary', 'toggleLike', 'addCustom', 'removeCustom',
+    'createPlaylist', 'renamePlaylist', 'deletePlaylist', 'playlistAdd', 'playlistRemove',
+}) do
+    relay(name)
+end
+
+local function toApp(method, data)
+    pcall(function() exports.npwd:sendNPWDMessage('npwd_music', method, data or {}) end)
+end
+
+--- Other resources can stop or pause the music:
+---   exports.npwd_music:Stop()   /   exports.npwd_music:Pause()
+---   TriggerEvent('npwd_music:client:stop')  /  TriggerEvent('npwd_music:client:pause')
+local function stop() toApp('stop') end
+local function pause() toApp('pause') end
+exports('Stop', stop)
+exports('Pause', pause)
+AddEventHandler('npwd_music:client:stop', stop)
+AddEventHandler('npwd_music:client:pause', pause)
+
+if Config.pauseOnDeath then
+    AddEventHandler('qbx_medical:client:onPlayerLaststand', pause)
+    AddEventHandler('qbx_medical:client:onPlayerDied', pause)
+end
+
+-- logging out / switching character: stop the previous character's music
+RegisterNetEvent('qbx_core:client:playerLoggedOut', stop)

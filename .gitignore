@@ -1,0 +1,30 @@
+# ---- secrets (never commit) ----
+secrets.cfg
+server.cfg.bkp
+*.bkp
+
+# ---- FiveM / txAdmin runtime ----
+/cache/
+/*.db
+/*.db-shm
+/*.db-wal
+*.log
+.replxx_history
+
+# ---- custom vehicles: too big for git, kept as a zip backup instead (see README) ----
+resources/\[cars\]/*
+!resources/\[cars\]/README.txt
+!resources/\[cars\]/_template/
+
+# ---- build tooling (reinstall with npm install / pnpm install) ----
+node_modules/
+.turbo/
+.vite/
+_source/npwd_src/dist/
+
+# ---- OS / editor ----
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/

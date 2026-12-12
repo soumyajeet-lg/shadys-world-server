@@ -1,0 +1,112 @@
+/* shady_hud chat theme - minimal top-left feed with category tags.
+   The chat itself fades out when inactive (system chat "show when active" mode). */
+* { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important; margin: 0; padding: 0; }
+
+#app { color: #eef1f6; font-size: 13px; -webkit-font-smoothing: antialiased; }
+
+.chat-window {
+    left: 22px !important;
+    top: 22px !important;
+    width: 34vw !important;
+    max-width: 560px;
+    height: 26% !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: opacity .35s ease !important;
+}
+
+.chat-messages {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22px);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 22px);
+}
+.chat-messages::-webkit-scrollbar { width: 0; }
+
+.msg { margin: 0 0 4px; line-height: 1.45; }
+
+.sh-msg {
+    display: inline-block;
+    max-width: 100%;
+    padding: 5px 10px 5px 6px;
+    border-radius: 9px;
+    background: rgba(12, 14, 18, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    overflow-wrap: anywhere;
+    text-shadow: none;
+}
+.sh-tag {
+    display: inline-block;
+    margin-right: 7px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    line-height: 16px;
+    vertical-align: 1px;
+    color: #0b0d12;
+    background: #9aa4b2;
+}
+.sh-tag-RP    { background: #e5e7eb; }
+.sh-tag-OOC   { background: #94a3b8; }
+.sh-tag-LOOC  { background: #64748b; color: #eef1f6; }
+.sh-tag-ME    { background: #c4b5fd; }
+.sh-tag-DO    { background: #fcd34d; }
+.sh-tag-RADIO { background: #4ade80; }
+.sh-tag-DEPT  { background: #60a5fa; }
+.sh-tag-SYS   { background: #f87171; }
+
+.sh-author { margin-right: 7px; font-weight: 700; color: #ffffff; }
+.sh-text   { color: rgba(238, 241, 246, 0.86); }
+.sh-system .sh-text { color: rgba(238, 241, 246, 0.7); }
+/* /me and /do read as actions */
+.sh-msg:has(.sh-tag-ME) .sh-text,
+.sh-msg:has(.sh-tag-DO) .sh-text { font-style: italic; }
+
+/* input */
+.chat-input {
+    left: 22px !important;
+    top: calc(26% + 30px) !important;
+    width: 34vw !important;
+    max-width: 560px;
+    background: transparent !important;
+}
+.chat-input > div.input {
+    align-items: center;
+    padding: 2px 4px;
+    border-radius: 10px;
+    background: rgba(12, 14, 18, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.prefix { padding-left: 10px; color: #3ec5ff; font-weight: 700; line-height: 1rem; }
+textarea {
+    display: block;
+    min-height: 100% !important;
+    padding: 8px 10px !important;
+    resize: none;
+    line-height: 1.4rem;
+    font-size: 13px;
+    color: #eef1f6;
+    background: transparent !important;
+    border-width: 0;
+}
+
+.suggestions {
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: rgba(12, 14, 18, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #eef1f6;
+    font-size: 12.5px;
+}
+.suggestion { margin: 4px 0; font-weight: 700; }
+.help, .disabled { color: rgba(238, 241, 246, 0.55); font-weight: 500; }
+
+/* chat's own coloured message format (other resources) */
+.color-0 { color: #eef1f6; } .color-1 { color: #f87171; } .color-2 { color: #4ade80; } .color-3 { color: #fcd34d; }
+.color-4 { color: #60a5fa; } .color-5 { color: #67e8f9; } .color-6 { color: #c4b5fd; } .color-8 { color: #fca5a5; }
+.color-9 { color: #9aa4b2; }

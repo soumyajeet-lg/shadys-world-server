@@ -1,0 +1,7 @@
+Put the car's model files here:
+  carname.yft
+  carname_hi.yft
+  carname.ytd
+  (and any carname_mod*.yft tuning parts)
+
+Keep each .ytd under ~16 MB (ideally under 8 MB).

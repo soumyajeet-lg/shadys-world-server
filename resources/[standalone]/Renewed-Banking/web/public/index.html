@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div id="app" class="hidden">
+    <div class="backdrop"></div>
+
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <span>Connecting to your bank…</span>
+    </div>
+
+    <main id="panel" class="panel hidden">
+        <!-- sidebar -->
+        <aside class="side">
+            <div class="brand">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24"><path d="M12 2 2 7v2h20V7zM4 11v7h3v-7zm6.5 0v7h3v-7zM17 11v7h3v-7zM2 20v2h20v-2z"/></svg>
+                </div>
+                <div>
+                    <b>Pacific Standard</b>
+                    <span id="mode-label">Online banking</span>
+                </div>
+            </div>
+
+            <div class="side-title">Accounts</div>
+            <div id="accounts" class="accounts"></div>
+
+            <div class="cash">
+                <span>Cash on hand</span>
+                <b id="cash">$0</b>
+            </div>
+        </aside>
+
+        <!-- main -->
+        <section class="main">
+            <header class="top">
+                <div>
+                    <div id="acc-type" class="eyebrow">Personal</div>
+                    <h1 id="acc-name">—</h1>
+                    <div class="acc-id">
+                        <span id="acc-id">—</span>
+                        <button id="copy-id" class="link" title="Copy">Copy</button>
+                        <span id="frozen" class="badge danger hidden">Frozen</span>
+                    </div>
+                </div>
+                <button id="close" class="icon-btn" title="Close (Esc)">
+                    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </header>
+
+            <div class="balance-card">
+                <span>Available balance</span>
+                <div id="balance" class="balance">$0</div>
+                <div class="stats">
+                    <div><i class="dot in"></i>In (30 days) <b id="stat-in">$0</b></div>
+                    <div><i class="dot out"></i>Out (30 days) <b id="stat-out">$0</b></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="action" data-action="deposit">
+                    <svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
+                    <span>Deposit</span>
+                </button>
+                <button class="action" data-action="withdraw">
+                    <svg viewBox="0 0 24 24"><path d="M12 20V8M6 14l6-6 6 6M5 4h14"/></svg>
+                    <span>Withdraw</span>
+                </button>
+                <button class="action" data-action="transfer" id="btn-transfer">
+                    <svg viewBox="0 0 24 24"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>
+                    <span>Transfer</span>
+                </button>
+            </div>
+
+            <div class="history">
+                <div class="history-head">
+                    <h2>Activity</h2>
+                    <div class="filters">
+                        <button class="chip active" data-filter="all">All</button>
+                        <button class="chip" data-filter="deposit">In</button>
+                        <button class="chip" data-filter="withdraw">Out</button>
+                    </div>
+                    <input id="search" class="search" placeholder="Search activity" />
+                </div>
+                <div id="tx-list" class="tx-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- action sheet -->
+    <div id="sheet-wrap" class="sheet-wrap hidden">
+        <form id="sheet" class="sheet" autocomplete="off">
+            <div class="sheet-head">
+                <h3 id="sheet-title">Deposit</h3>
+                <button type="button" class="icon-btn small" id="sheet-close">
+                    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+            <p id="sheet-sub" class="sheet-sub"></p>
+
+            <label class="field amount-field">
+                <span class="prefix" id="currency-symbol">$</span>
+                <input id="f-amount" inputmode="numeric" placeholder="0" maxlength="12" />
+            </label>
+            <div id="quick" class="quick"></div>
+
+            <label class="field hidden" id="recipient-field">
+                <span class="label">Recipient</span>
+                <input id="f-recipient" placeholder="State ID or business account" maxlength="50" />
+            </label>
+
+            <label class="field">
+                <span class="label">Note <i>optional</i></span>
+                <input id="f-comment" placeholder="What's it for?" maxlength="60" />
+            </label>
+
+            <div id="sheet-error" class="sheet-error hidden"></div>
+
+            <button id="sheet-submit" class="primary" type="submit">Confirm</button>
+        </form>
+    </div>
+
+    <div id="toasts" class="toasts"></div>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>

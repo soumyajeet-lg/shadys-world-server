@@ -1,0 +1,5 @@
+Put the car's .meta files here:
+  vehicles.meta        (required - contains <modelName>, the spawn name)
+  handling.meta        (driving physics)
+  carvariations.meta   (colours / liveries)
+  carcols.meta         (only if the car has custom mods/sirens)

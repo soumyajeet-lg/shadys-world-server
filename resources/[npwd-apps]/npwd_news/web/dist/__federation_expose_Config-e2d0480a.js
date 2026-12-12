@@ -1,0 +1,104 @@
+import{importShared as I}from"./__federation_fn_import-6b8b25dd.js";const A="npwd_news",R=typeof window<"u"&&typeof window.invokeNative=="function";async function N(n,a={}){if(!R)return $(n,a);try{return await(await fetch(`https://${A}/${n}`,{method:"POST",headers:{"Content-Type":"application/json; charset=UTF-8"},body:JSON.stringify(a)})).json()}catch{return{ok:!1,error:"Connection problem. Try again."}}}const E=Math.floor(Date.now()/1e3),z=[{id:4,title:"Major pile-up closes Del Perro Freeway westbound",excerpt:"Emergency services are on scene after a multi-vehicle collision near the Vespucci exit. Drivers are advised to use Route 1.",category:"traffic",breaking:!0,image:null,author:"Mia Torres",created:E-240,mine:!0},{id:3,title:"Pacific Standard announces new business accounts",excerpt:"Small businesses can now open shared accounts at any branch, with member controls and full transaction history.",category:"business",breaking:!1,image:null,author:"Leo Grant",created:E-3600*3,mine:!1},{id:2,title:"Vinewood Bowl to host charity concert this weekend",excerpt:"Proceeds go to Pillbox Hill Medical Center. Doors open at 8 PM.",category:"events",breaking:!1,image:null,author:"Mia Torres",created:E-86400,mine:!0},{id:1,title:"LSPD increases patrols in Davis after string of robberies",excerpt:"Residents are asked to report suspicious activity through 911.",category:"crime",breaking:!1,image:null,author:"Sam Cole",created:E-86400*2,mine:!1}];function $(n,a){if(n==="getFeed"){const d=a.category&&a.category!=="all"?z.filter(s=>a.category==="breaking"?s.breaking:s.category===a.category):z;return Promise.resolve({ok:!0,items:d,hasMore:!1,canPost:!0,canModerate:!1,canBreaking:!0})}if(n==="getArticle"){const d=z.find(s=>s.id===a.id);return Promise.resolve({ok:!0,article:{...d,body:d.excerpt+`
+
+More details will follow as the story develops. Officers have set up a perimeter and witnesses are asked to come forward.`}})}return Promise.resolve({ok:!0})}const j=`
+.nw-app{--bg:#0b0d12;--surface:#151922;--surface2:#1c212c;--line:rgba(255,255,255,.07);--text:#eef1f6;--muted:#8b93a3;--accent:#ff4d50;--blue:#4da3ff;
+  position:relative;height:100%;width:100%;overflow:hidden;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;user-select:none}
+:where(.nw-app *){box-sizing:border-box}
+:where(.nw-app button){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.nw-screen{position:absolute;inset:0;display:flex;flex-direction:column}
+.nw-slide{animation:nwIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes nwIn{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+
+.nw-head{padding:18px 18px 10px;background:linear-gradient(var(--bg) 85%,rgba(11,13,18,0))}
+.nw-date{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.nw-title-row{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
+.nw-title-row h1{margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em}
+.nw-icon-btn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--muted)}
+.nw-icon-btn:active{transform:scale(.94)}
+.nw-spin{animation:nwSpin .8s linear infinite}
+@keyframes nwSpin{to{transform:rotate(360deg)}}
+
+.nw-chips{display:flex;gap:6px;overflow-x:auto;margin:12px -18px 0;padding:0 18px 2px;scrollbar-width:none}
+.nw-chips::-webkit-scrollbar{display:none}
+.nw-chips.wrap{flex-wrap:wrap;margin:0;padding:0;overflow:visible}
+.nw-chip{flex:none;padding:6px 13px;border-radius:999px;background:var(--surface);color:var(--muted);font-size:13px;font-weight:600;transition:background .15s,color .15s}
+.nw-chip.active{background:var(--text);color:#0b0d12}
+
+.nw-scroll{flex:1;overflow-y:auto;padding:4px 16px 0;scrollbar-width:none}
+.nw-scroll::-webkit-scrollbar{display:none}
+
+.nw-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--blue)}
+.nw-tag-breaking{color:#fff;background:var(--accent);padding:2px 7px;border-radius:5px}
+.nw-meta{margin-top:6px;font-size:12px;color:var(--muted)}
+
+.nw-hero{display:block;width:100%;border-radius:18px;overflow:hidden;background:var(--surface);margin-bottom:14px;transition:transform .12s}
+.nw-hero:active,.nw-row:active{transform:scale(.985)}
+.nw-hero.breaking{box-shadow:inset 0 0 0 1.5px rgba(255,77,80,.55)}
+.nw-hero-img{height:150px;background:#222 center/cover no-repeat}
+.nw-hero-body{padding:14px 15px 15px}
+.nw-hero h2{margin:7px 0 6px;font-size:20px;line-height:1.22;font-weight:750;letter-spacing:-.01em}
+.nw-hero p{margin:0;font-size:14px;line-height:1.45;color:#b9c0cc;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+.nw-list{border-radius:16px;background:var(--surface);overflow:hidden}
+.nw-row{display:flex;gap:12px;align-items:center;width:100%;padding:13px 14px;border-bottom:1px solid var(--line);transition:transform .12s}
+.nw-row:last-child{border-bottom:0}
+.nw-row-text{flex:1;min-width:0}
+.nw-row h3{margin:4px 0 0;font-size:15px;line-height:1.3;font-weight:650;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nw-thumb{flex:none;width:64px;height:64px;border-radius:10px;background:#222 center/cover no-repeat}
+
+.nw-skel{height:74px;margin:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--surface2),#252b37,var(--surface2));background-size:200% 100%;animation:nwShimmer 1.2s infinite}
+.nw-skel.tall{height:160px;margin:0 0 14px}
+@keyframes nwShimmer{to{background-position:-200% 0}}
+
+.nw-empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:70px 26px;color:var(--muted);font-size:14px;line-height:1.4}
+.nw-empty b{color:var(--text);font-size:17px}
+.nw-empty button{margin-top:10px}
+
+.nw-btn-ghost{padding:9px 16px;border-radius:12px;background:var(--surface);font-size:14px;font-weight:600;color:var(--blue)}
+.nw-btn-ghost.danger{color:var(--accent);width:100%;text-align:center}
+.nw-btn-ghost:disabled{opacity:.5}
+.nw-more{display:block;margin:14px auto 0}
+.nw-btn{padding:9px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.nw-btn.danger{background:var(--accent);color:#fff}
+
+.nw-fab{position:absolute;right:16px;bottom:18px;display:flex;align-items:center;gap:6px;padding:12px 18px 12px 14px;border-radius:999px;background:var(--text);color:#0b0d12;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .12s}
+.nw-fab:active{transform:scale(.95)}
+
+.nw-nav{display:flex;align-items:center;height:52px;padding:0 12px;border-bottom:1px solid var(--line);flex:none}
+.nw-nav.split{justify-content:space-between}
+.nw-nav b{font-size:16px}
+.nw-back{display:flex;align-items:center;gap:6px;color:var(--blue);font-size:16px;font-weight:500;padding:6px 4px}
+.nw-publish{color:var(--blue);font-size:16px;font-weight:700;padding:6px 4px}
+.nw-publish.off{color:var(--muted)}
+
+.nw-article{padding:16px 4px 30px}
+.nw-article h1{margin:10px 0 14px;font-size:25px;line-height:1.2;font-weight:800;letter-spacing:-.015em}
+.nw-article p{font-size:15.5px;line-height:1.6;color:#d3d8e1;margin:0 0 14px;user-select:text;white-space:pre-wrap;word-wrap:break-word}
+.nw-byline{display:flex;align-items:center;gap:10px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.nw-byline b{display:block;font-size:14px}
+.nw-byline span{font-size:12px;color:var(--muted)}
+.nw-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font-weight:700;color:var(--blue)}
+.nw-article-img{display:block;width:100%;border-radius:14px;margin:0 0 16px;background:#222}
+.nw-danger-zone{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+.nw-confirm{display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--muted);text-align:center}
+.nw-confirm div{display:flex;gap:8px;justify-content:center}
+
+.nw-form{padding-top:8px;padding-bottom:30px}
+.nw-form label{display:block;margin:16px 2px 7px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.nw-form label i{font-style:normal;font-weight:500;text-transform:none;letter-spacing:0;opacity:.7}
+.nw-form input,.nw-form textarea{width:100%;padding:12px 13px;border-radius:12px;border:1px solid transparent;background:var(--surface);color:var(--text);font:inherit;font-size:15px;outline:none;resize:none;user-select:text}
+.nw-form input:focus,.nw-form textarea:focus{border-color:rgba(77,163,255,.5)}
+.nw-form textarea{line-height:1.5}
+.nw-count,.nw-hint{margin:5px 2px 0;font-size:11.5px;color:var(--muted);text-align:right}
+.nw-hint{text-align:left}
+.nw-toggle{display:flex;align-items:center;gap:12px;width:100%;margin-top:18px;padding:13px 14px;border-radius:14px;background:var(--surface)}
+.nw-toggle div{flex:1}
+.nw-toggle b{display:block;font-size:15px}
+.nw-toggle span{font-size:12px;color:var(--muted)}
+.nw-toggle i{flex:none;position:relative;width:46px;height:28px;border-radius:999px;background:#3a404c;transition:background .2s}
+.nw-toggle i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.nw-toggle.on i{background:var(--accent)}
+.nw-toggle.on i::after{transform:translateX(18px)}
+.nw-error{margin-top:14px;padding:11px 13px;border-radius:12px;background:rgba(255,77,80,.12);color:#ff8a8c;font-size:13.5px}
+`,e=await I("react"),{useState:f,useEffect:M,useCallback:W,useRef:F}=e,B=[{id:"all",label:"Top"},{id:"breaking",label:"Breaking"},{id:"city",label:"City"},{id:"crime",label:"Crime"},{id:"traffic",label:"Traffic"},{id:"business",label:"Business"},{id:"events",label:"Events"},{id:"sports",label:"Sports"},{id:"weather",label:"Weather"}],O=B.filter(n=>n.id!=="all"&&n.id!=="breaking"),L=n=>(B.find(a=>a.id===n)||{label:n}).label,b={titleMin:8,titleMax:90,bodyMin:30,bodyMax:3e3};function S(n){const a=Math.max(0,Math.floor(Date.now()/1e3)-n);return a<60?"Just now":a<3600?`${Math.floor(a/60)}m ago`:a<86400?`${Math.floor(a/3600)}h ago`:a<86400*7?`${Math.floor(a/86400)}d ago`:new Date(n*1e3).toLocaleDateString(void 0,{day:"numeric",month:"short"})}function U(){M(()=>{if(document.getElementById("npwd-news-css"))return;const n=document.createElement("style");n.id="npwd-news-css",n.textContent=j,document.head.appendChild(n)},[])}const V=()=>e.createElement("svg",{width:"11",height:"18",viewBox:"0 0 11 18",fill:"none",stroke:"currentColor",strokeWidth:"2.4",strokeLinecap:"round",strokeLinejoin:"round"},e.createElement("path",{d:"M9 2 2 9l7 7"})),_=()=>e.createElement("svg",{width:"22",height:"22",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.4",strokeLinecap:"round"},e.createElement("path",{d:"M12 5v14M5 12h14"})),G=({spin:n})=>e.createElement("svg",{className:n?"nw-spin":"",width:"18",height:"18",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2",strokeLinecap:"round",strokeLinejoin:"round"},e.createElement("path",{d:"M20 11a8 8 0 1 0-2.3 5.7"}),e.createElement("path",{d:"M20 4v7h-7"}));function P({category:n,breaking:a}){return e.createElement("span",{className:"nw-tag"+(a?" nw-tag-breaking":"")},a?"Breaking":L(n))}function H({state:n,setState:a,openArticle:d,openCompose:s,reload:o}){const{items:p,loading:i,error:c,category:t,canPost:l,hasMore:h,loadingMore:w}=n,m=p[0],u=p.slice(1);return e.createElement("div",{className:"nw-screen"},e.createElement("div",{className:"nw-head"},e.createElement("div",{className:"nw-date"},new Date().toLocaleDateString(void 0,{weekday:"long",day:"numeric",month:"long"})),e.createElement("div",{className:"nw-title-row"},e.createElement("h1",null,"News"),e.createElement("button",{className:"nw-icon-btn",onClick:()=>o(t),"aria-label":"Refresh"},e.createElement(G,{spin:i}))),e.createElement("div",{className:"nw-chips"},B.map(r=>e.createElement("button",{key:r.id,className:"nw-chip"+(r.id===t?" active":""),onClick:()=>{r.id!==t&&(a(k=>({...k,category:r.id})),o(r.id))}},r.label)))),e.createElement("div",{className:"nw-scroll"},i&&p.length===0&&e.createElement("div",{className:"nw-list"},[0,1,2,3].map(r=>e.createElement("div",{key:r,className:"nw-skel"}))),!i&&c&&e.createElement("div",{className:"nw-empty"},e.createElement("b",null,"Couldn't load news"),e.createElement("span",null,c),e.createElement("button",{className:"nw-btn-ghost",onClick:()=>o(t)},"Try again")),!i&&!c&&p.length===0&&e.createElement("div",{className:"nw-empty"},e.createElement("b",null,"No stories yet"),e.createElement("span",null,t==="all"?"When reporters publish, stories appear here.":`Nothing in ${L(t)} yet.`)),m&&e.createElement("button",{className:"nw-hero"+(m.breaking?" breaking":""),onClick:()=>d(m.id)},m.image&&e.createElement("div",{className:"nw-hero-img",style:{backgroundImage:`url("${m.image}")`}}),e.createElement("div",{className:"nw-hero-body"},e.createElement(P,{category:m.category,breaking:m.breaking}),e.createElement("h2",null,m.title),e.createElement("p",null,m.excerpt),e.createElement("div",{className:"nw-meta"},m.author," · ",S(m.created)))),u.length>0&&e.createElement("div",{className:"nw-list"},u.map(r=>e.createElement("button",{key:r.id,className:"nw-row",onClick:()=>d(r.id)},e.createElement("div",{className:"nw-row-text"},e.createElement(P,{category:r.category,breaking:r.breaking}),e.createElement("h3",null,r.title),e.createElement("div",{className:"nw-meta"},r.author," · ",S(r.created))),r.image&&e.createElement("div",{className:"nw-thumb",style:{backgroundImage:`url("${r.image}")`}})))),h&&!i&&e.createElement("button",{className:"nw-btn-ghost nw-more",disabled:w,onClick:()=>o(t,p[p.length-1].id)},w?"Loading…":"Load older stories"),e.createElement("div",{style:{height:l?84:24}})),l&&e.createElement("button",{className:"nw-fab",onClick:s},e.createElement(_,null),e.createElement("span",null,"New story")))}function J({id:n,back:a,onDeleted:d,canModerate:s}){const[o,p]=f(null),[i,c]=f(null),[t,l]=f(!1),[h,w]=f(!1);M(()=>{let u=!0;return N("getArticle",{id:n}).then(r=>{u&&(r&&r.ok?p(r.article):c(r&&r.error||"This story is no longer available."))}),()=>{u=!1}},[n]);const m=async()=>{w(!0);const u=await N("deleteArticle",{id:n});w(!1),u&&u.ok?d(n):c(u&&u.error||"Could not delete the story.")};return e.createElement("div",{className:"nw-screen nw-slide"},e.createElement("div",{className:"nw-nav"},e.createElement("button",{className:"nw-back",onClick:a},e.createElement(V,null)," News")),e.createElement("div",{className:"nw-scroll"},!o&&!i&&e.createElement("div",{className:"nw-article"},e.createElement("div",{className:"nw-skel tall"}),e.createElement("div",{className:"nw-skel"})),i&&e.createElement("div",{className:"nw-empty"},e.createElement("b",null,"Unavailable"),e.createElement("span",null,i)),o&&e.createElement("article",{className:"nw-article"},e.createElement(P,{category:o.category,breaking:o.breaking}),e.createElement("h1",null,o.title),e.createElement("div",{className:"nw-byline"},e.createElement("div",{className:"nw-avatar"},(o.author||"?").charAt(0)),e.createElement("div",null,e.createElement("b",null,o.author),e.createElement("span",null,S(o.created)," · ",L(o.category)))),o.image&&e.createElement("img",{className:"nw-article-img",src:o.image,alt:""}),o.body.split(/\n+/).map((u,r)=>e.createElement("p",{key:r},u)),(o.mine||s)&&e.createElement("div",{className:"nw-danger-zone"},t?e.createElement("div",{className:"nw-confirm"},e.createElement("span",null,"Delete this story for everyone?"),e.createElement("div",null,e.createElement("button",{className:"nw-btn-ghost",onClick:()=>l(!1),disabled:h},"Cancel"),e.createElement("button",{className:"nw-btn danger",onClick:m,disabled:h},h?"Deleting…":"Delete"))):e.createElement("button",{className:"nw-btn-ghost danger",onClick:()=>l(!0)},"Delete story")))))}function X({back:n,onPublished:a,canBreaking:d}){const[s,o]=f(""),[p,i]=f(""),[c,t]=f("city"),[l,h]=f(""),[w,m]=f(!1),[u,r]=f(null),[k,D]=f(!1),y=s.trim(),v=p.trim(),C=y.length>=b.titleMin&&y.length<=b.titleMax&&v.length>=b.bodyMin&&v.length<=b.bodyMax,T=async()=>{if(!C||k)return;D(!0),r(null);const g=await N("publish",{title:y,body:v,category:c,image:l.trim(),breaking:w});D(!1),g&&g.ok?a(g.id):r(g&&g.error||"Could not publish the story.")};return e.createElement("div",{className:"nw-screen nw-slide"},e.createElement("div",{className:"nw-nav split"},e.createElement("button",{className:"nw-back",onClick:n},"Cancel"),e.createElement("b",null,"New story"),e.createElement("button",{className:"nw-publish"+(C?"":" off"),onClick:T,disabled:!C||k},k?"Posting…":"Publish")),e.createElement("div",{className:"nw-scroll nw-form"},e.createElement("label",null,"Headline"),e.createElement("input",{value:s,maxLength:b.titleMax,placeholder:"What happened?",onChange:g=>o(g.target.value)}),e.createElement("div",{className:"nw-count"},y.length,"/",b.titleMax),e.createElement("label",null,"Section"),e.createElement("div",{className:"nw-chips wrap"},O.map(g=>e.createElement("button",{key:g.id,className:"nw-chip"+(g.id===c?" active":""),onClick:()=>t(g.id)},g.label))),e.createElement("label",null,"Story"),e.createElement("textarea",{value:p,maxLength:b.bodyMax,rows:9,placeholder:"Write the full story. Keep it factual and in character.",onChange:g=>i(g.target.value)}),e.createElement("div",{className:"nw-count"},v.length<b.bodyMin?`${b.bodyMin-v.length} more characters needed`:`${v.length}/${b.bodyMax}`),e.createElement("label",null,"Photo link ",e.createElement("i",null,"optional")),e.createElement("input",{value:l,placeholder:"https://i.imgur.com/…",onChange:g=>h(g.target.value)}),e.createElement("div",{className:"nw-hint"},"Use a direct image link from Imgur, Discord or Fivemanage."),d&&e.createElement("button",{className:"nw-toggle"+(w?" on":""),onClick:()=>m(!w)},e.createElement("div",null,e.createElement("b",null,"Breaking news"),e.createElement("span",null,"Pins the story and alerts every phone in the city.")),e.createElement("i",null)),u&&e.createElement("div",{className:"nw-error"},u)))}function K(){U();const[n,a]=f({name:"feed"}),[d,s]=f({items:[],loading:!0,loadingMore:!1,error:null,category:"all",canPost:!1,canModerate:!1,canBreaking:!1,hasMore:!1}),o=F("all"),p=W(async(i="all",c)=>{o.current=i,s(l=>({...l,error:null,...c?{loadingMore:!0}:{loading:!0,items:[]}}));const t=await N("getFeed",{category:i,before:c});if(o.current===i){if(!t||!t.ok){s(l=>({...l,loading:!1,loadingMore:!1,error:t&&t.error||"Unknown error"}));return}s(l=>({...l,loading:!1,loadingMore:!1,items:c?[...l.items,...t.items]:t.items,hasMore:t.hasMore,canPost:t.canPost,canModerate:t.canModerate,canBreaking:t.canBreaking}))}},[]);return M(()=>{p("all")},[p]),M(()=>{const i=c=>{const t=c.data;if(!(!t||t.app!=="npwd_news"))if(t.method==="published"&&t.data){const l=o.current;(l==="all"||(l==="breaking"?t.data.breaking:t.data.category===l))&&s(w=>w.items.some(m=>m.id===t.data.id)?w:{...w,items:[t.data,...w.items]})}else t.method==="deleted"&&t.data?s(l=>({...l,items:l.items.filter(h=>h.id!==t.data.id)})):t.method==="permissions"&&t.data&&s(l=>({...l,canPost:t.data.canPost,canModerate:t.data.canModerate,canBreaking:t.data.canBreaking}))};return window.addEventListener("message",i),()=>window.removeEventListener("message",i)},[]),e.createElement("div",{className:"nw-app"},n.name==="feed"&&e.createElement(H,{state:d,setState:s,reload:p,openArticle:i=>a({name:"article",id:i}),openCompose:()=>a({name:"compose"})}),n.name==="article"&&e.createElement(J,{id:n.id,canModerate:d.canModerate,back:()=>a({name:"feed"}),onDeleted:i=>{s(c=>({...c,items:c.items.filter(t=>t.id!==i)})),a({name:"feed"})}}),n.name==="compose"&&e.createElement(X,{back:()=>a({name:"feed"}),canBreaking:d.canBreaking,onPublished:i=>{p(o.current),a({name:"article",id:i})}}))}const x=await I("react"),q=()=>x.createElement("svg",{width:"36",height:"36",viewBox:"0 0 24 24",fill:"none",stroke:"#fff",strokeWidth:"1.7",strokeLinecap:"round",strokeLinejoin:"round"},x.createElement("path",{d:"M4 5.5A1.5 1.5 0 0 1 5.5 4h11A1.5 1.5 0 0 1 18 5.5V18a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"}),x.createElement("path",{d:"M18 8h1.5A1.5 1.5 0 0 1 21 9.5V18a2 2 0 0 1-2 2"}),x.createElement("path",{d:"M7.5 8h7M7.5 11.5h7M7.5 15h4"})),Q=()=>x.createElement("svg",{width:"20",height:"20",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2",strokeLinecap:"round",strokeLinejoin:"round"},x.createElement("path",{d:"M4 5.5A1.5 1.5 0 0 1 5.5 4h11A1.5 1.5 0 0 1 18 5.5V18a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"}),x.createElement("path",{d:"M7.5 8h7M7.5 11.5h7"})),Y="/npwd_news",ee=()=>({id:"npwd_news",nameLocale:"News",color:"#ffffff",backgroundColor:"#e5383b",path:Y,icon:q,notificationIcon:Q,app:K});export{ee as default,Y as path};
